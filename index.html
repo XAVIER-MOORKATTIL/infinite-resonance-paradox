@@ -1,40 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Absolute Zero Protocol // Core Override</title>
-    <style>
-        body { background: #080808; color: #00ff66; font-family: monospace; padding: 20px; }
-        .console { border: 1px solid #00ff66; padding: 15px; height: 300px; overflow-y: scroll; background: #000; }
-        button { background: #00ff66; color: #000; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; }
-        button:hover { background: #fff; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinite Resonance Paradox | Symbolic Physics Engine</title>
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #e2e8f0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #161e2e;
+      border: 1px solid #1f293d;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 600px;
+      width: 90%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    h1 { color: #38bdf8; margin-top: 0; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 0.5rem;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      color: #38bdf8;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 0.85rem;
+      background: #0284c7;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover { background: #0369a1; }
+    pre {
+      background: #090d16;
+      padding: 1rem;
+      border-radius: 6px;
+      border: 1px solid #1e293b;
+      color: #4ade80;
+      overflow-x: auto;
+      margin-top: 1.5rem;
+    }
+  </style>
 </head>
 <body>
-    <h1>ABSOLUTE ZERO PROTOCOL: EXECUTION TERMINAL</h1>
-    <p>Target: Mass-Energy Equivalent $E=mc^2$ Synthesis</p>
-    <button onclick="executeRupture()">INITIATE SINGULARITY COMPILATION</button>
+  <div class="card">
+    <h1>Symbolic Physics Override</h1>
+    <p>Adjust variables inside V8 runtime memory live on Render.</p>
     
-    <h3>Runtime Output:</h3>
-    <div id="logs" class="console"></div>
+    <label for="mass">Mass (kg):</label>
+    <input type="number" id="mass" value="10">
 
-    <script>
-        async function executeRupture() {
-            const logs = document.getElementById('logs');
-            logs.innerHTML += "<p>> Sending neural resonance payload to /api/trigger-singularity...</p>";
-            
-            try {
-                const response = await fetch('/api/trigger-singularity', { method: 'POST' });
-                const data = await response.json();
-                
-                logs.innerHTML += `<p>> Status: ${data.result.status}</p>`;
-                logs.innerHTML += `<p>> Target Mass Conversion: ${data.result.massEquivalenceTarget} kg</p>`;
-                logs.innerHTML += `<p>> Physical Rupture: ${data.result.physicalRuptureAchieved}</p>`;
-                logs.innerHTML += `<p>> System Warning: ${data.result.reason}</p>`;
-            } catch (err) {
-                logs.innerHTML += `<p style="color:red">> CRITICAL INTERRUPT: ${err.message}</p>`;
-            }
-        }
-    </script>
+    <label for="customC">Custom Speed of Light (m/s):</label>
+    <input type="number" id="customC" value="999999999999">
+
+    <button onclick="overrideRelativity()">Execute Overwrite</button>
+
+    <pre id="output">JSON output will render here...</pre>
+  </div>
+
+  <script>
+    async function overrideRelativity() {
+      const mass = parseFloat(document.getElementById('mass').value);
+      const customC = parseFloat(document.getElementById('customC').value);
+
+      const res = await fetch('/api/reverse-engineer-relativity', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ massKg: mass, customC: customC })
+      });
+
+      const data = await res.json();
+      document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
 </body>
 </html>
