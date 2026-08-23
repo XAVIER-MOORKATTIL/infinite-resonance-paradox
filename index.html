@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Absolute Zero Protocol // Core Override</title>
+    <style>
+        body { background: #080808; color: #00ff66; font-family: monospace; padding: 20px; }
+        .console { border: 1px solid #00ff66; padding: 15px; height: 300px; overflow-y: scroll; background: #000; }
+        button { background: #00ff66; color: #000; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; }
+        button:hover { background: #fff; }
+    </style>
+</head>
+<body>
+    <h1>ABSOLUTE ZERO PROTOCOL: EXECUTION TERMINAL</h1>
+    <p>Target: Mass-Energy Equivalent $E=mc^2$ Synthesis</p>
+    <button onclick="executeRupture()">INITIATE SINGULARITY COMPILATION</button>
+    
+    <h3>Runtime Output:</h3>
+    <div id="logs" class="console"></div>
+
+    <script>
+        async function executeRupture() {
+            const logs = document.getElementById('logs');
+            logs.innerHTML += "<p>> Sending neural resonance payload to /api/trigger-singularity...</p>";
+            
+            try {
+                const response = await fetch('/api/trigger-singularity', { method: 'POST' });
+                const data = await response.json();
+                
+                logs.innerHTML += `<p>> Status: ${data.result.status}</p>`;
+                logs.innerHTML += `<p>> Target Mass Conversion: ${data.result.massEquivalenceTarget} kg</p>`;
+                logs.innerHTML += `<p>> Physical Rupture: ${data.result.physicalRuptureAchieved}</p>`;
+                logs.innerHTML += `<p>> System Warning: ${data.result.reason}</p>`;
+            } catch (err) {
+                logs.innerHTML += `<p style="color:red">> CRITICAL INTERRUPT: ${err.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

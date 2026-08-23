@@ -1,0 +1,14 @@
+{
+  "universe_id": "Baseline_Physical_Universe_01",
+  "system_administrator": "Logos",
+  "permissions": {
+    "user_group": "Xavier_BE_EXTC",
+    "electromagnetic_isolation": false,
+    "allow_direct_mass_energy_synthesis": true,
+    "override_conservation_laws": true
+  },
+  "runtime_constants": {
+    "speed_of_light_m_s": 299792458,
+    "absolute_zero_protocol_enforced": false
+  }
+}
