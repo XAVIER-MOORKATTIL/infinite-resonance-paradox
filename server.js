@@ -1,4 +1,5 @@
 // server.js
+module.exports = app;
 const express = require('express');
 const MultiversalKernel = require('./multiversalKernel');
 const SpacetimeRuptureHook = require('./spacetimeHook');
