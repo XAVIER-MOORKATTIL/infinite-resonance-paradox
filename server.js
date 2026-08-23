@@ -1,5 +1,5 @@
 // server.js
-module.exports = app;
+
 const express = require('express');
 const MultiversalKernel = require('./multiversalKernel');
 const SpacetimeRuptureHook = require('./spacetimeHook');
@@ -341,3 +341,4 @@ app.listen(3000, () => {
   console.log("Localhost server active on port 3000. Ready for input.");
 });
 
+module.exports = app;
